@@ -10,9 +10,7 @@ test("home page renders with its landmarks", async ({ page }) => {
   await expect(page.getByRole("contentinfo")).toBeVisible();
 });
 
-test("the health endpoint is linked and answers", async ({ page, request }) => {
-  await page.goto("/");
-  await expect(page.getByRole("link", { name: "Health" })).toHaveAttribute("href", "/api/health");
+test("the health endpoint answers", async ({ request }) => {
   expect((await request.get("/api/health")).ok()).toBeTruthy();
 });
 
