@@ -1,6 +1,7 @@
 // Project-owned: wires the contract check (tests/contract.test.ts) to the task form (spec 110).
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createElement } from "react";
+import { expect } from "vitest";
 
 import { TaskBoard } from "@/app/_components/task-board";
 import type { ContractAdapter } from "@/lib/contract/engine";
@@ -11,7 +12,9 @@ export const adapter: ContractAdapter = {
   base: () => ({ title: "x", due_date: null }),
   validate: (_endpoint, body) => {
     const message = validateTitle(body.title);
-    return message ? { title: message } : {};
+    const errors: Record<string, string> = {};
+    if (message) errors.title = message;
+    return errors;
   },
   showResponse: async (_endpoint, response) => {
     const { unmount } = render(
@@ -27,8 +30,10 @@ export const adapter: ContractAdapter = {
       await waitFor(() => expect(screen.getByRole("status")).not.toHaveTextContent("Saving…"));
       const fieldMessage = document.getElementById("task-title-error");
       const alert = screen.queryByRole("alert");
+      const fields: Record<string, string> = {};
+      if (fieldMessage) fields.title = fieldMessage.textContent ?? "";
       return {
-        fields: fieldMessage ? { title: fieldMessage.textContent ?? "" } : {},
+        fields,
         form: alert?.textContent ?? undefined,
       };
     } finally {
