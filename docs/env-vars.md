@@ -19,3 +19,9 @@ Configuration is read exclusively from environment variables. Defaults below are
 ## Public (browser-exposed)
 
 Variables prefixed `NEXT_PUBLIC_` are inlined into the client bundle at build time. Never put secrets in them.
+
+## Task API
+
+| Variable | Default | Description |
+|---|---|---|
+| `TASK_API_URL` | `http://localhost:8080` | Base URL of the Task API (`GET /tasks`, `POST /tasks`). Deployed: `http://taskboard53-api`. Server-only, read on every call; never `NEXT_PUBLIC_`. |
