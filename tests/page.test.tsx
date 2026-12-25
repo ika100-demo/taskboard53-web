@@ -22,11 +22,6 @@ afterEach(() => {
 });
 
 describe("HomePage", () => {
-  it("owns the main landmark the skip link targets", async () => {
-    await renderPage(vi.fn().mockResolvedValue(json(200, [])));
-    expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
-  });
-
   it("AC-001.1 renders the Tasks heading and lists the tasks the API returns, in order", async () => {
     const fetchMock = await renderPage(
       vi.fn().mockResolvedValue(
@@ -36,6 +31,7 @@ describe("HomePage", () => {
         ]),
       ),
     );
+    expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1, name: "Tasks" })).toBeInTheDocument();
     expect(String(fetchMock.mock.calls[0][0])).toBe("http://api.test/tasks");
